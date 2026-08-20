@@ -197,7 +197,7 @@ export default function Letter({ onContinue }) {
                 transition={{ delay: 0.6 }}
                 className="text-2xl font-semibold text-[#3d2b1f] md:text-3xl"
               >
-                Dear Areeebah,
+                Dear Areebah,
               </motion.p>
 
               {[
