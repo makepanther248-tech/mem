@@ -279,7 +279,7 @@ export default function ReadyPage() {
                 </motion.span>
               </span>
 
-              {/* Hover Radial Wave */}
+              {/* Hover Radil Wave */}
               <motion.span
                 initial={{ opacity: 0, scale: 0.8 }}
                 animate={
