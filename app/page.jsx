@@ -1,14 +1,15 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { TypeAnimation } from "react-type-animation";
 import { useRouter } from "next/navigation";
 import { Sparkles, ArrowRight, Play } from "lucide-react";
+import { useJourneyAudio } from "@/components/JourneyAudio";
 
 export default function Home() {
   const router = useRouter();
-  const audioRef = useRef(null);
+  const { play: playJourneyMusic } = useJourneyAudio();
   const [isHovered, setIsHovered] = useState(false);
 
   // Mouse parallax setup
@@ -42,29 +43,10 @@ export default function Home() {
     return () => window.removeEventListener("mousemove", handleMouseMove);
   }, [mouseX, mouseY]);
 
-  useEffect(() => {
-    return () => {
-      if (audioRef.current) {
-        audioRef.current.pause();
-        audioRef.current.currentTime = 0;
-      }
-    };
-  }, []);
-
   const handleStart = () => {
-    if (audioRef.current) {
-      audioRef.current.volume = 0.4;
-      audioRef.current.loop = true;
-      audioRef.current
-        .play()
-        .catch((err) => console.log("Audio play failed:", err));
-    }
+    playJourneyMusic();
 
     setTimeout(() => {
-      if (audioRef.current) {
-        audioRef.current.pause();
-        audioRef.current.currentTime = 0;
-      }
       router.push("/ready");
     }, 1200);
   };
@@ -349,10 +331,6 @@ export default function Home() {
         className="absolute bottom-0 h-56 w-[200%] bg-gradient-to-t from-amber-500/[0.03] via-purple-500/[0.02] to-transparent blur-3xl pointer-events-none z-[1]"
       />
 
-      {/* Audio */}
-      <audio ref={audioRef} data-journey="true">
-        <source src="/music.mp3" type="audio/mpeg" />
-      </audio>
     </main>
   );
 }

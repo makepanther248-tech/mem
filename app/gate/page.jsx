@@ -12,20 +12,7 @@ export default function Gate() {
   const router = useRouter();
   const containerRef = useRef(null);
 
-  useEffect(() => {
-    const audio = document.querySelector("audio[data-journey='true']");
-    if (audio) {
-      audio.pause();
-      audio.currentTime = 0;
-    }
-  }, []);
-
   const handleContinue = () => {
-    const audio = document.querySelector("audio[data-journey='true']");
-    if (audio) {
-      audio.pause();
-      audio.currentTime = 0;
-    }
     router.push("/hallway");
   };
 
